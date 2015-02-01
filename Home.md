@@ -1,0 +1,1 @@
+_Chop is a symbolic, rapid prototyping language initially inspired by Clojure, Haskell, Racket, and Rust, prioritizing minimal development and maintenance time as well as composability and extensibility._
