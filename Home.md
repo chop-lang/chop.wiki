@@ -1,1 +1,1 @@
-_Chop is a symbolic, rapid prototyping language initially inspired by Clojure, Haskell, Racket, and Rust, prioritizing minimal development and maintenance time as well as composability and extensibility._
+Welcome to the official Chop language wiki! All we've got for now is a [[language overview|Overview]], but more documentation is on the way!
