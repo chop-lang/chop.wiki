@@ -1,5 +1,5 @@
 ### Factorial
-Below is an idiomatic, naive functional-style factorial module in Chop.
+Below is an idiomatic, simple functional-style factorial module in Chop.
 
 ```
 # factorial.ch
