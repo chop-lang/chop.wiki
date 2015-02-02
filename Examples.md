@@ -22,7 +22,7 @@ factorial n =>
 
 Below is the same module as a one-liner.
 
-`module example. export factorial. factorial 0 => 1; factorial n when n > 0 => factorial (n - 1) * n.`
+`#<factorial.ch># module example. export factorial. factorial 0 => 1; factorial n when n > 0 => factorial (n - 1) * n.`
 
 ---
 
@@ -44,6 +44,6 @@ factorial :=
 
 Below is the same module as a one-liner.
 
-`module example. export factorial. factorial := (\x -> match x with 0 => 1, n => (cond n > 0 => factorial (n - 1) * n, else => Null)).`
+`#<factorial.ch># module example. export factorial. factorial := (\x -> match x with 0 => 1, n => (cond n > 0 => factorial (n - 1) * n, else => Null)).`
 
 ---
