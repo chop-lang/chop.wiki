@@ -37,13 +37,13 @@ export factorial.
 factorial :=
     (\x -> match x with 0 => 1
                       , n => (cond n > 0 => factorial (n - 1) * n
-                                 , _     => Null)).
+                                 , True  => Null)).
 ```
 
 ---
 
 Below is the same module as a one-liner.
 
-`#= factorial.ch =# module example. export factorial. factorial := (\x -> match x with 0 => 1, n => (cond n > 0 => factorial (n - 1) * n, _ => Null)).`
+`#= factorial.ch =# module example. export factorial. factorial := (\x -> match x with 0 => 1, n => (cond n > 0 => factorial (n - 1) * n, True => Null)).`
 
 ---
