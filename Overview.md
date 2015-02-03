@@ -11,5 +11,4 @@ The official implementation of Chop uses a [Rust](http://www.rust-lang.org/) fro
 + First-class types (types are symbols)
 + Hygienic macro system
 + Pattern matching
-+ Optional typing (similar to Dart)
 
