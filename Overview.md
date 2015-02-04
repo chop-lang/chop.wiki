@@ -4,7 +4,7 @@ _Chop is a rapid prototyping symbolic language prioritizing minimal development 
 The official implementation of Chop uses a [Gambit Scheme](http://gambitscheme.org/) frontend to the [Parrot VM](http://www.parrot.org/).
 
 ### Features
-+ Existentially quantified module system (see [this article](http://gbracha.blogspot.com/2009/06/ban-on-imports.html) for motivation)
++ EQMS (Existentially Quantified Module System) supporting inheritance/polymorphism -- see [this article](http://gbracha.blogspot.com/2009/06/ban-on-imports.html) for motivation
 + Erlang-inspired bracketless, whitespaceless syntax
 + Symbolic programming (like LISP)
 + First-class and anonymous functions
