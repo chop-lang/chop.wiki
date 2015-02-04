@@ -1,4 +1,4 @@
-### EQM (Existentially Quantified Module) example
+### EQMS example
 Below is a module that leaves some undefined dependencies, so it cannot be instantiated without those dependencies (`MP3Player` and `Brain`) being satisfied.
 
 ```
