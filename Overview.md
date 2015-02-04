@@ -12,4 +12,4 @@ The official implementation of Chop uses a [Gambit Scheme](http://gambitscheme.o
 + Hygienic macro system
 + Pattern matching
 + Dynamic typing
-
++ Variadic functions (yes, even with partial application)
