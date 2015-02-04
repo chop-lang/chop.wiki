@@ -9,7 +9,7 @@ The official implementation of Chop uses a [Gambit Scheme](http://gambitscheme.o
 + Symbolic programming (like LISP)
 + First-class and anonymous functions
 + First-class types (types are symbols)
-+ Hygienic macro system
++ Hygienic macro system (still a work in progress)
 + Pattern matching
 + Dynamic typing
 + Variadic functions (yes, even with partial application)
