@@ -117,10 +117,10 @@ module Example exports factorial.
 
 factorial 0 =>
     1
-;
+.
 factorial n when n > 0 =>
     factorial (n - 1) * n
-;
+.
 factorial n =>
     Null
 .
@@ -130,7 +130,7 @@ factorial n =>
 
 Below is the same module as a one-liner.
 
-`#= factorial.ch =# module Example exports factorial. factorial 0 => 1; factorial n when n > 0 => factorial (n - 1) * n.`
+`#= factorial.ch =# module Example exports factorial. factorial 0 => 1. factorial n when n > 0 => factorial (n - 1) * n. factorial n => Null.`
 
 ---
 
