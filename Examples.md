@@ -20,7 +20,7 @@ Below is a module that leaves some undefined dependencies, so it cannot be insta
 
 module MP3Listener uses MP3Player  -> _ { AudioOutput -> Headset }
                       , Headset    -> Audio.Headset { AudioDevice -> MP3Player }
-                      , decode-mp3 -> Audio.MP3.Decoder.decode
+                      , decode     -> Audio.MP3.Decoder.decode
                       , Music      -> Audio.Music
                       , Brain      -> _
                  ; exports listen-to-music
