@@ -35,11 +35,11 @@ listen-to-music music =>
 .
 
 # `<>` denotes point-free notation.
-listen-to-song =>
+listen-to-song :=
     MP3Player.play <> decode
 .
 
-listen-to-album =>
+listen-to-album :=
     map listen-to-song
 .
 
