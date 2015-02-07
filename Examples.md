@@ -144,7 +144,8 @@ module Example exports factorial.
 factorial :=
     (\x -> match x with 0 => 1
                       , n => (cond n > 0 => factorial (n - 1) * n
-                                 , True  => Null)).
+                                 , True  => Null))
+.
 ```
 
 ---
