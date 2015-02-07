@@ -119,7 +119,7 @@ factorial 0 =>
     1
 .
 factorial n when n > 0 =>
-    factorial (n - 1) * n
+    factorial $ (n - 1) * n
 .
 factorial n =>
     Null
@@ -130,7 +130,7 @@ factorial n =>
 
 Below is the same module as a one-liner.
 
-`#= factorial.ch =# module Example exports factorial. factorial 0 => 1. factorial n when n > 0 => factorial (n - 1) * n. factorial n => Null.`
+`#= factorial.ch =# module Example exports factorial. factorial 0 => 1. factorial n when n > 0 => factorial $ (n - 1) * n. factorial n => Null.`
 
 ---
 
@@ -143,7 +143,7 @@ module Example exports factorial.
 
 factorial :=
     (\x -> match x with 0 => 1
-                      , n => (cond n > 0 => factorial (n - 1) * n
+                      , n => (cond n > 0 => factorial $ (n - 1) * n
                                  , True  => Null))
 .
 ```
@@ -152,6 +152,6 @@ factorial :=
 
 Below is the same module as a one-liner.
 
-`#= factorial.ch =# module Example exports factorial. factorial := (\x -> match x with 0 => 1, n => (cond n > 0 => factorial (n - 1) * n, True => Null)).`
+`#= factorial.ch =# module Example exports factorial. factorial := (\x -> match x with 0 => 1, n => (cond n > 0 => factorial $ (n - 1) * n, True => Null)).`
 
 ---
