@@ -18,11 +18,11 @@ Below is a module that leaves some undefined dependencies, so it cannot be insta
  # This file uses the MIT License.
 =#
 
-module MP3Listener uses MP3Player  -> _ { AudioOutput -> Headset }
-                      , Headset    -> Audio.Headset { AudioDevice -> MP3Player }
-                      , decode     -> Audio.MP3.Decoder.decode
-                      , Music      -> Audio.Music
-                      , Brain      -> _
+module MP3Listener uses MP3Player: _ { AudioOutput: Headset }
+                      , Headset: Audio.Headset { AudioDevice: MP3Player }
+                      , decode: Audio.MP3.Decoder.decode
+                      , Music: Audio.Music
+                      , Brain: _
                  ; exports listen-to-music
                          , enjoy-song
 .
@@ -44,8 +44,8 @@ listen-to-album :=
 .
 
 enjoy-song headset-playing song =>
-    cond headset-playing => Brain.enjoy song
-       , True            => Brain.be-bored
+    cond headset-playing -> Brain.enjoy song
+       , True            -> Brain.be-bored
 .
 ```
 
@@ -57,7 +57,7 @@ Now we can easily create the following modules (by extending MP3Listener), which
  # This file uses the MIT License.
 =#
 
-module ZuneListener extends MP3Listener { MP3Player -> Audio.Device.Zune }.
+module ZuneListener extends MP3Listener { MP3Player: Audio.Device.Zune }.
 ```
 
 ```
@@ -66,7 +66,7 @@ module ZuneListener extends MP3Listener { MP3Player -> Audio.Device.Zune }.
  # This file uses the MIT License.
 =#
 
-module IPodListener extends MP3Listener { MP3Player -> Audio.Device.IPod }.
+module IPodListener extends MP3Listener { MP3Player: Audio.Device.IPod }.
 ```
 
 Finally, since the following modules satisfy all quantified dependencies, they can be instantiated.
@@ -77,7 +77,7 @@ Finally, since the following modules satisfy all quantified dependencies, they c
  # This file uses the MIT License.
 =#
 
-module HumanZuneListener extends ZuneListener { Brain -> Animal.Human.Brain }.
+module HumanZuneListener extends ZuneListener { Brain: Animal.Human.Brain }.
 ```
 
 ```
@@ -86,7 +86,7 @@ module HumanZuneListener extends ZuneListener { Brain -> Animal.Human.Brain }.
  # This file uses the MIT License.
 =#
 
-module XenomorphZuneListener extends ZuneListener { Brain -> Animal.Xenomorph.Brain }.
+module XenomorphZuneListener extends ZuneListener { Brain: Animal.Xenomorph.Brain }.
 ```
 
 ```
@@ -95,7 +95,7 @@ module XenomorphZuneListener extends ZuneListener { Brain -> Animal.Xenomorph.Br
  # This file uses the MIT License.
 =#
 
-module HumanIPodListener extends IPodListener { Brain -> Animal.Human.Brain }.
+module HumanIPodListener extends IPodListener { Brain: Animal.Human.Brain }.
 ```
 
 ```
@@ -104,7 +104,7 @@ module HumanIPodListener extends IPodListener { Brain -> Animal.Human.Brain }.
  # This file uses the MIT License.
 =#
 
-module XenomorphIPodListener extends IPodListener { Brain -> Animal.Xenomorph.Brain }.
+module XenomorphIPodListener extends IPodListener { Brain: Animal.Xenomorph.Brain }.
 ```
 
 ### Factorial
@@ -143,8 +143,8 @@ module Example exports factorial.
 
 factorial :=
     (\x -> match x with 0 => 1
-                      , n => (cond n > 0 => factorial $ (n - 1) * n
-                                 , True  => Null))
+                      , n => (cond n > 0 -> factorial $ (n - 1) * n
+                                 , True  -> Null))
 .
 ```
 
@@ -152,6 +152,6 @@ factorial :=
 
 Below is the same module as a one-liner.
 
-`#= factorial.ch =# module Example exports factorial. factorial := (\x -> match x with 0 => 1, n => (cond n > 0 => factorial $ (n - 1) * n, True => Null)).`
+`#= factorial.ch =# module Example exports factorial. factorial := (\x -> match x with 0 => 1, n => (cond n > 0 -> factorial $ (n - 1) * n, True -> Null)).`
 
 ---
