@@ -1,6 +1,8 @@
 Chop's syntax is defined by the following Extended Backus-Naur Form (currently unstable, may be full of problems):
 
 ```
+(* TODO rewrite so that `|' and `,' precedence is correct (it's currently backwards) *)
+
 module = { ws | comment }, module statement, [ws], ".", { ws, statement - module statement | comment };
 
 statement = module statement | bind statement | lambda bind statement, [ws], ".";
