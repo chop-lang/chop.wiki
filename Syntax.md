@@ -5,24 +5,25 @@ Chop's syntax is defined by the following Extended Backus-Naur Form (currently u
 
 module = { ws | comment }, module statement, [ws], ".", { ws, statement - module statement | comment };
 
-statement = module statement | bind statement | lambda bind statement, [ws], ".";
+statement = (module statement | bind statement | lambda bind statement), [ws], ".";
 
 module statement = "module", ws, module name, ws
-                 , (uses clause)
-                 | (uses clause, [ws], ";", [ws], exports clause)
-                 | (uses clause, [ws], ";", [ws], exports clause, [ws], ";", [ws], extends clause)
-                 | (uses clause, [ws], ";", [ws], extends clause)
-                 | (uses clause, [ws], ";", [ws], extends clause, [ws], ";", [ws], exports clause)
-                 | (exports clause)
-                 | (exports clause, [ws], ";", [ws], uses clause)
-                 | (exports clause, [ws], ";", [ws], uses clause, [ws], ";", [ws], extends clause)
-                 | (exports clause, [ws], ";", [ws], extends clause)
-                 | (exports clause, [ws], ";", [ws], extends clause, [ws], ";", [ws], uses clause)
-                 | (extends clause)
-                 | (extends clause, [ws], ";", [ws], uses clause)
-                 | (extends clause, [ws], ";", [ws], uses clause, [ws], ";", [ws], exports clause)
-                 | (extends clause, [ws], ";", [ws], exports clause)
-                 | (extends clause, [ws], ";", [ws], exports clause, [ws], ";", [ws], uses clause)
+                 ( , uses clause
+                   | uses clause, [ws], ";", [ws], exports clause
+                   | uses clause, [ws], ";", [ws], exports clause, [ws], ";", [ws], extends clause
+                   | uses clause, [ws], ";", [ws], extends clause
+                   | uses clause, [ws], ";", [ws], extends clause, [ws], ";", [ws], exports clause
+                   | exports clause
+                   | exports clause, [ws], ";", [ws], uses clause
+                   | exports clause, [ws], ";", [ws], uses clause, [ws], ";", [ws], extends clause
+                   | exports clause, [ws], ";", [ws], extends clause
+                   | exports clause, [ws], ";", [ws], extends clause, [ws], ";", [ws], uses clause
+                   | extends clause
+                   | extends clause, [ws], ";", [ws], uses clause
+                   | extends clause, [ws], ";", [ws], uses clause, [ws], ";", [ws], exports clause
+                   | extends clause, [ws], ";", [ws], exports clause
+                   | extends clause, [ws], ";", [ws], exports clause, [ws], ";", [ws], uses clause
+                   )
                  ;
 
 exports clause = "exports", ws, symbol, { [ws], ",", [ws], symbol };
@@ -31,11 +32,11 @@ extends clause = "extends", ws, module path;
 
 uses clause = "uses", ws
             , [symbol, [ws], ":", [ws]]
-            , "_" | strict module accessor
+            , ("_" | strict module accessor)
             , [[ws], map]
             , { [ws], ","
               , [ws], [symbol, [ws], ":", [ws]]
-              , "_" | strict module accessor
+              , ("_" | strict module accessor)
               , [[ws], map]
               }
             ;
@@ -57,25 +58,25 @@ expression = bind statement
            | symbol
            | constant
            | module accessor
-           | ("(", [ws], [expression, { ",", expression }], [ws], ")")
+           | "(", [ws], [expression, { ",", expression }], [ws], ")"
            ;
 
 pattern = hole
         | symbol
         | constant
         | module accessor
-        | ("[", [ws], [pattern, { ",", pattern }], [ws], "]")
-        | ("(", [ws], [pattern, { ",", pattern }], [ws], ")")
-        | ("{", [ [ws], symbol
-                , [ws], ":"
-                , [ws], pattern
-                , { [ws], ","
-                  , [ws], symbol
-                  , [ws], ":"
-                  , [ws], pattern
-                  }
-                ]
-              , [ws], "}")
+        | "[", [ws], [pattern, { ",", pattern }], [ws], "]"
+        | "(", [ws], [pattern, { ",", pattern }], [ws], ")"
+        | "{", [ [ws], symbol
+               , [ws], ":"
+               , [ws], pattern
+               , { [ws], ","
+                 , [ws], symbol
+                 , [ws], ":"
+                 , [ws], pattern
+                 }
+               ]
+             , [ws], "}"
         ;
 
 map = "{", [ws], symbol
@@ -125,9 +126,9 @@ module path = module name, { ".", module name };
 
 quoted symbol = "'", symbol;
 
-symbol = letter | symbol special character - "-", { letter | digit | symbol special character };
+symbol = (letter | symbol special character - "-"), { letter | digit | symbol special character };
 
-module name = letter | "-", { letter | digit | "-" | "_" };
+module name = (letter | "-"), { letter | digit | "-" | "_" };
 
 hole = "_";
 
@@ -137,7 +138,7 @@ string = "\"", { ? UTF-8 ? | "\\\"" }, "\"";
 
 number = integer, [".", { digit }];
 
-integer = ["-"], digit, { digit };
+integer = ["-"], { digit }+;
 
 boolean = "True" | "False";
 
@@ -157,6 +158,6 @@ symbol special character = "!" | "@" | "$" | "%" | "^" | "&" | "*" | "~"
 
 digit = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9"; 
 
-ws = " " | "\n" | "\r" | "\t", { " " | "\n" | "\r" | "\t" };
+ws = { " " | "\n" | "\r" | "\t" }+;
 ```
 
