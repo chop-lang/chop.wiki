@@ -1,3 +1,78 @@
+### Hello world!
+You know what this is.
+```
+# HelloWorld.ch
+module HelloWorld exports main.
+
+main =>
+    println "Hello, world!"
+.
+```
+
+### Factorial
+Below is a function factorial algorithm.
+
+```
+# Factorial.ch
+
+module Factorial exports factorial.
+
+factorial 0 =>
+    1
+.
+factorial n when n > 0 =>
+    factorial (n - 1) * n
+.
+factorial n =>
+    Null
+.
+```
+
+---
+
+Below is the same module as a one-liner.
+
+`#= factorial.ch =# module Example exports factorial. factorial 0 => 1. factorial n when n > 0 => factorial $ (n - 1) * n. factorial n => Null.`
+
+---
+
+Below is the same module with syntactic sugar for top-level implications / function bindings (=>) removed.
+
+```
+# factorial.ch
+
+module Example exports factorial.
+
+factorial :=
+    (\x -> match x with 0 => 1
+                      , n => (cond n > 0 -> factorial $ (n - 1) * n
+                                 , True  -> Null))
+.
+```
+
+---
+
+Below is the same module as a one-liner.
+
+`#= factorial.ch =# module Example exports factorial. factorial := (\x -> match x with 0 => 1, n => (cond n > 0 -> factorial $ (n - 1) * n, True -> Null)).`
+
+### FizzBuzz
+The classic FizzBuzz program:
+
+```
+# FizzBuzz.ch
+module FizzBuzz exports fizzbuzz.
+
+fizzbuzz ns =>
+    map fizzbuzzify [1..ns]
+    where fizzbuzzify n =>
+              cond n % 15 = 0 -> "FizzBuzz"
+                 , n %  5 = 0 -> "Buzz"
+                 , n %  3 = 0 -> "Fizz"
+                 , True       -> n
+.
+```
+
 ### EQMS example
 Below is a module that leaves some undefined dependencies, so it cannot be instantiated without those dependencies (`MP3Player` and `Brain`) being satisfied.
 
@@ -107,51 +182,3 @@ module HumanIPodListener extends IPodListener { Brain: Animal.Human.Brain }.
 module XenomorphIPodListener extends IPodListener { Brain: Animal.Xenomorph.Brain }.
 ```
 
-### Factorial
-Below is a function factorial algorithm.
-
-```
-# factorial.ch
-
-module Example exports factorial.
-
-factorial 0 =>
-    1
-.
-factorial n when n > 0 =>
-    factorial (n - 1) * n
-.
-factorial n =>
-    Null
-.
-```
-
----
-
-Below is the same module as a one-liner.
-
-`#= factorial.ch =# module Example exports factorial. factorial 0 => 1. factorial n when n > 0 => factorial $ (n - 1) * n. factorial n => Null.`
-
----
-
-Below is the same module with syntactic sugar for top-level implications / function bindings (=>) removed.
-
-```
-# factorial.ch
-
-module Example exports factorial.
-
-factorial :=
-    (\x -> match x with 0 => 1
-                      , n => (cond n > 0 -> factorial $ (n - 1) * n
-                                 , True  -> Null))
-.
-```
-
----
-
-Below is the same module as a one-liner.
-
-`#= factorial.ch =# module Example exports factorial. factorial := (\x -> match x with 0 => 1, n => (cond n > 0 -> factorial $ (n - 1) * n, True -> Null)).`
-
----
