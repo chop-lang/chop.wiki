@@ -1,7 +1,7 @@
 _Chop is a rapid prototyping symbolic language prioritizing minimal development and maintenance time through the optimization of modularity and expressiveness._
 
 ### Official implementation
-The official implementation of Chop uses a [Haskell](https://www.haskell.org/) frontend to the [JVM](http://en.wikipedia.org/wiki/Java_virtual_machine).
+The official implementation of Chop uses a [Haskell](https://www.haskell.org/) frontend to the [Parrot VM](http://www.parrot.org/).
 
 ### Features
 + EQMS (Existentially Quantified Module System) supporting inheritance/polymorphism -- see [this article](http://gbracha.blogspot.com/2009/06/ban-on-imports.html) for motivation
