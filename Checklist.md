@@ -1,6 +1,10 @@
+## Design
+
+- Redesign the syntax to be more Haskell-/Idris-like
+
 ## Chopstick
 
-- Implement EBNF -> AST generator
+- Implement EBNF -> AST generator (Parsebnf)
 
 ## Documentation
 
