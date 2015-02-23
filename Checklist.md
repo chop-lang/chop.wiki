@@ -1,5 +1,4 @@
 ## Design
-- Redesign the syntax to be more Haskell-/Idris-like
 
 ## Implementation
 - Implement EBNF -> AST generator (Parsebnf)
@@ -8,3 +7,4 @@
 - Create a website for the language
 
 ## Misc
+

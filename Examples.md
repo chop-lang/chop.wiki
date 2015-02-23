@@ -2,11 +2,10 @@
 You know what this is.
 ```
 # HelloWorld.ch
-module HelloWorld exports main.
+module HelloWorld where
 
 main =>
     println "Hello, world!"
-.
 ```
 
 ### Factorial
@@ -15,24 +14,21 @@ Below is a function factorial algorithm.
 ```
 # Factorial.ch
 
-module Factorial exports factorial.
-
+module Factorial where
+   
 factorial 0 =>
     1
-.
 factorial n when n > 0 =>
     factorial (n - 1) * n
-.
 factorial n =>
     Null
-.
 ```
 
 ---
 
 Below is the same module as a one-liner.
 
-`#= factorial.ch =# module Example exports factorial. factorial 0 => 1. factorial n when n > 0 => factorial $ (n - 1) * n. factorial n => Null.`
+`#= factorial.ch =# module Factorial; factorial 0 => 1; factorial n when n > 0 => factorial $ (n - 1) * n; factorial n => Null`
 
 ---
 
@@ -41,20 +37,19 @@ Below is the same module with syntactic sugar for top-level implications / funct
 ```
 # factorial.ch
 
-module Example exports factorial.
+module Factorial
 
-factorial :=
+factorial =
     (\x -> match x with 0 => 1
-                      , n => (cond n > 0 -> factorial $ (n - 1) * n
-                                 , True  -> Null))
-.
+                        n => (cond n > 0 -> factorial $ (n - 1) * n
+                                   True  -> Null))
 ```
 
 ---
 
 Below is the same module as a one-liner.
 
-`#= factorial.ch =# module Example exports factorial. factorial := (\x -> match x with 0 => 1, n => (cond n > 0 -> factorial $ (n - 1) * n, True -> Null)).`
+`#= factorial.ch =# module Factorial; factorial = (\x -> match x with 0 => 1, n => (cond n > 0 -> factorial $ (n - 1) * n, True -> Null))`
 
 ### FizzBuzz
 The classic FizzBuzz program:
@@ -67,10 +62,9 @@ fizzbuzz ns =>
     map fizzbuzzify [1..ns]
     where fizzbuzzify n =>
               cond n % 15 = 0 -> "FizzBuzz"
-                 , n %  5 = 0 -> "Buzz"
-                 , n %  3 = 0 -> "Fizz"
-                 , True       -> n
-.
+                   n %  5 = 0 -> "Buzz"
+                   n %  3 = 0 -> "Fizz"
+                   True       -> n
 ```
 
 ### EQMS example
@@ -93,35 +87,32 @@ Below is a module that leaves some undefined dependencies, so it cannot be insta
  # This file uses the MIT License.
 =#
 
-module MP3Listener uses MP3Player: _ { AudioOutput: Headset }
-                      , Headset: Audio.Headset { AudioDevice: MP3Player }
-                      , decode: Audio.MP3.Decoder.decode
-                      , Music: Audio.Music
-                      , Brain: _
-                 ; exports listen-to-music
-                         , enjoy-song
-.
+module MP3Listener
+( listen-to-music
+, enjoy-song
+) where
 
+import MP3Player: _ { AudioOutput: Headset }
+       Headset:   Audio.Headset { AudioDevice: MP3Player }
+       decode:    Audio.MP3.Decoder.decode
+       Music:     Audio.Music
+       Brain:     _
 
 
 listen-to-music music =>
     (match type music with 'Song  => listen-to-song
-                         , 'Album => listen-to-album) music
-.
+                           'Album => listen-to-album) music
 
-# `<>` denotes point-free notation.
-listen-to-song :=
-    MP3Player.play <> decode
-.
+# `.` denotes point-free notation.
+listen-to-song =
+    MP3Player.play . decode
 
-listen-to-album :=
+listen-to-album =
     map listen-to-song
-.
 
 enjoy-song headset-playing song =>
     cond headset-playing -> Brain.enjoy song
-       , True            -> Brain.be-bored
-.
+         True            -> Brain.be-bored
 ```
 
 Now we can easily create the following modules (by extending MP3Listener), which still leave the `Brain` dependency undefined, so they are incapable of instantiation as well.
@@ -132,7 +123,7 @@ Now we can easily create the following modules (by extending MP3Listener), which
  # This file uses the MIT License.
 =#
 
-module ZuneListener extends MP3Listener { MP3Player: Audio.Device.Zune }.
+module ZuneListener extends MP3Listener { MP3Player: Audio.Device.Zune }
 ```
 
 ```
@@ -141,7 +132,7 @@ module ZuneListener extends MP3Listener { MP3Player: Audio.Device.Zune }.
  # This file uses the MIT License.
 =#
 
-module IPodListener extends MP3Listener { MP3Player: Audio.Device.IPod }.
+module IPodListener extends MP3Listener { MP3Player: Audio.Device.IPod }
 ```
 
 Finally, since the following modules satisfy all quantified dependencies, they can be instantiated.
@@ -152,7 +143,7 @@ Finally, since the following modules satisfy all quantified dependencies, they c
  # This file uses the MIT License.
 =#
 
-module HumanZuneListener extends ZuneListener { Brain: Animal.Human.Brain }.
+module HumanZuneListener extends ZuneListener { Brain: Animal.Human.Brain }
 ```
 
 ```
@@ -161,7 +152,7 @@ module HumanZuneListener extends ZuneListener { Brain: Animal.Human.Brain }.
  # This file uses the MIT License.
 =#
 
-module XenomorphZuneListener extends ZuneListener { Brain: Animal.Xenomorph.Brain }.
+module XenomorphZuneListener extends ZuneListener { Brain: Animal.Xenomorph.Brain }
 ```
 
 ```
@@ -170,7 +161,7 @@ module XenomorphZuneListener extends ZuneListener { Brain: Animal.Xenomorph.Brai
  # This file uses the MIT License.
 =#
 
-module HumanIPodListener extends IPodListener { Brain: Animal.Human.Brain }.
+module HumanIPodListener extends IPodListener { Brain: Animal.Human.Brain }
 ```
 
 ```
@@ -179,6 +170,6 @@ module HumanIPodListener extends IPodListener { Brain: Animal.Human.Brain }.
  # This file uses the MIT License.
 =#
 
-module XenomorphIPodListener extends IPodListener { Brain: Animal.Xenomorph.Brain }.
+module XenomorphIPodListener extends IPodListener { Brain: Animal.Xenomorph.Brain }
 ```
 
