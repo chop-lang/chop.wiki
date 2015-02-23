@@ -92,8 +92,8 @@ module MP3Listener
 , enjoy-song
 ) where
 
-import MP3Player: _ { AudioOutput: Headset }
-       Headset:   Audio.Headset { AudioDevice: MP3Player }
+import MP3Player: _ { AudioOutput -> Headset }
+       Headset:   Audio.Headset { AudioDevice -> MP3Player }
        decode:    Audio.MP3.Decoder.decode
        Music:     Audio.Music
        Brain:     _
@@ -123,7 +123,7 @@ Now we can easily create the following modules (by extending MP3Listener), which
  # This file uses the MIT License.
 =#
 
-module ZuneListener extends MP3Listener { MP3Player: Audio.Device.Zune }
+module ZuneListener extends MP3Listener { MP3Player -> Audio.Device.Zune }
 ```
 
 ```
@@ -132,7 +132,7 @@ module ZuneListener extends MP3Listener { MP3Player: Audio.Device.Zune }
  # This file uses the MIT License.
 =#
 
-module IPodListener extends MP3Listener { MP3Player: Audio.Device.IPod }
+module IPodListener extends MP3Listener { MP3Player -> Audio.Device.IPod }
 ```
 
 Finally, since the following modules satisfy all quantified dependencies, they can be instantiated.
@@ -143,7 +143,7 @@ Finally, since the following modules satisfy all quantified dependencies, they c
  # This file uses the MIT License.
 =#
 
-module HumanZuneListener extends ZuneListener { Brain: Animal.Human.Brain }
+module HumanZuneListener extends ZuneListener { Brain -> Animal.Human.Brain }
 ```
 
 ```
@@ -152,7 +152,7 @@ module HumanZuneListener extends ZuneListener { Brain: Animal.Human.Brain }
  # This file uses the MIT License.
 =#
 
-module XenomorphZuneListener extends ZuneListener { Brain: Animal.Xenomorph.Brain }
+module XenomorphZuneListener extends ZuneListener { Brain -> Animal.Xenomorph.Brain }
 ```
 
 ```
@@ -161,7 +161,7 @@ module XenomorphZuneListener extends ZuneListener { Brain: Animal.Xenomorph.Brai
  # This file uses the MIT License.
 =#
 
-module HumanIPodListener extends IPodListener { Brain: Animal.Human.Brain }
+module HumanIPodListener extends IPodListener { Brain -> Animal.Human.Brain }
 ```
 
 ```
@@ -170,6 +170,6 @@ module HumanIPodListener extends IPodListener { Brain: Animal.Human.Brain }
  # This file uses the MIT License.
 =#
 
-module XenomorphIPodListener extends IPodListener { Brain: Animal.Xenomorph.Brain }
+module XenomorphIPodListener extends IPodListener { Brain -> Animal.Xenomorph.Brain }
 ```
 
