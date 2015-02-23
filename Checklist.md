@@ -1,9 +1,10 @@
-## Chopstick
+## Design
+- Redesign the syntax to be more Haskell-/Idris-like
 
-- Implement EBNF -> AST generator
+## Implementation
+- Implement EBNF -> AST generator (Parsebnf)
 
 ## Documentation
+- Create a website for the language
 
 ## Misc
-
-- Create a website for the language
