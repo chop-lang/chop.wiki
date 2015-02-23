@@ -56,7 +56,7 @@ The classic FizzBuzz program:
 
 ```
 # FizzBuzz.ch
-module FizzBuzz exports fizzbuzz.
+module FizzBuzz where
 
 fizzbuzz ns =>
     map fizzbuzzify [1..ns]
