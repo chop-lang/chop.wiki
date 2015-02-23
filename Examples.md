@@ -37,7 +37,7 @@ Below is the same module with syntactic sugar for top-level implications / funct
 ```
 # factorial.ch
 
-module Factorial
+module Factorial where
 
 factorial =
     (\x => match x with 0 => 1
