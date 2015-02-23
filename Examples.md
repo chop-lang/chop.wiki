@@ -40,7 +40,7 @@ Below is the same module with syntactic sugar for top-level implications / funct
 module Factorial
 
 factorial =
-    (\x -> match x with 0 => 1
+    (\x => match x with 0 => 1
                         n => (cond n > 0 -> factorial $ (n - 1) * n
                                    True  -> Null))
 ```
@@ -49,7 +49,7 @@ factorial =
 
 Below is the same module as a one-liner.
 
-`#= factorial.ch =# module Factorial where factorial = (\x -> match x with 0 => 1, n => (cond n > 0 -> factorial $ (n - 1) * n, True -> Null))`
+`#= factorial.ch =# module Factorial where factorial = (\x => match x with 0 => 1, n => (cond n > 0 -> factorial $ (n - 1) * n, True -> Null))`
 
 ### FizzBuzz
 The classic FizzBuzz program:
