@@ -5,7 +5,7 @@ The official implementation of Chop uses a [Haskell](https://www.haskell.org/) f
 
 ### Features
 + EQMS (Existentially Quantified Module System) supporting inheritance/polymorphism -- see [this article](http://gbracha.blogspot.com/2009/06/ban-on-imports.html) for motivation
-+ Erlang-inspired bracketless, whitespace-agnostic syntax
++ Haskell-inspired syntax
 + Symbolic programming (like LISP)
 + First-class and anonymous functions
 + First-class modules (indeed, as primitive values)
@@ -13,4 +13,4 @@ The official implementation of Chop uses a [Haskell](https://www.haskell.org/) f
 + Hygienic macro system (still a work in progress)
 + Pattern matching
 + Dynamic typing
-+ Variadic functions (yes, even with partial application)
++ Semi-variadic and variadic functions (yes, even with partial application)
