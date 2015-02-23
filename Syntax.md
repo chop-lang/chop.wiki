@@ -1,4 +1,4 @@
-Chop's syntax is defined by the following Extended Backus-Naur Form (currently unstable, may be full of problems):
+Chop's syntax is defined by the following Extended Backus-Naur Form (currently unstable, may be full of problems; also, it's completely behind right now):
 
 ```
 statement = (module statement | bind statement | lambda bind statement), [ws], ".";
