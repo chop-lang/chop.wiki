@@ -9,7 +9,7 @@ The official implementation of Chop uses a [Haskell](https://www.haskell.org/) f
 + Symbolic programming (like LISP)
 + First-class and anonymous functions
 + First-class modules (indeed, as primitive values)
-+ First-class types (types are symbols)
++ Dependent types (dynamic-by-default, safety features built into the front-end)
 + Hygienic macro system (still a work in progress)
 + Pattern matching
 + Dynamic typing
