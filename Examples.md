@@ -60,11 +60,11 @@ module FizzBuzz where
 
 fizzbuzz ns =>
     map fizzbuzzify [1..ns]
-    where fizzbuzzify n =>
-              cond n % 15 = 0 -> "FizzBuzz"
-                   n %  5 = 0 -> "Buzz"
-                   n %  3 = 0 -> "Fizz"
-                   True       -> n
+  where fizzbuzzify n =>
+            cond n % 15 = 0 -> "FizzBuzz"
+                 n %  5 = 0 -> "Buzz"
+                 n %  3 = 0 -> "Fizz"
+                 True       -> n
 ```
 
 ### EQMS example
