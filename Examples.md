@@ -32,7 +32,7 @@ Below is the same module as a one-liner.
 
 ---
 
-Below is the same module with syntactic sugar for top-level implications / function bindings (=>) removed.
+Below is the same module with syntactic sugar for top-level implications / function bindings (=>) removed. Note: the `else` name is bound to the value `True`.
 
 ```
 # factorial.ch
@@ -42,14 +42,14 @@ module Factorial where
 factorial =
     (\x => match x with 0 => 1
                         n => (cond n > 0 -> factorial $ (n - 1) * n
-                                   True  -> Null))
+                                   else  -> Null))
 ```
 
 ---
 
 Below is the same module as a one-liner.
 
-`#= factorial.ch =# module Factorial where factorial = (\x => match x with 0 => 1, n => (cond n > 0 -> factorial $ (n - 1) * n, True -> Null))`
+`#= factorial.ch =# module Factorial where factorial = (\x => match x with 0 => 1, n => (cond n > 0 -> factorial $ (n - 1) * n, else -> Null))`
 
 ### FizzBuzz
 The classic FizzBuzz program:
@@ -64,7 +64,7 @@ fizzbuzz ns =>
             cond n % 15 = 0 -> "FizzBuzz"
                  n %  5 = 0 -> "Buzz"
                  n %  3 = 0 -> "Fizz"
-                 True       -> n
+                 else       -> n
 ```
 
 ### EQMS example
@@ -112,7 +112,7 @@ listen-to-album =
 
 enjoy-song headset-playing song =>
     cond headset-playing -> Brain.enjoy song
-         True            -> Brain.be-bored
+         else            -> Brain.be-bored
 ```
 
 Now we can easily create the following modules (by extending MP3Listener), which still leave the `Brain` dependency undefined, so they are incapable of instantiation as well.
