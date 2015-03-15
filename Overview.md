@@ -1,4 +1,4 @@
-_Chop is a rapid prototyping symbolic language prioritizing minimal development and maintenance time through the optimization of modularity and expressiveness, and rigorous, easily-enforceable safety mechanisms._
+_Chop is a statically-typed rapid prototyping language prioritizing minimal development and maintenance time through the optimization of modularity and expressiveness, and rigorous, easily-enforceable safety mechanisms._
 
 ### Official implementation
 The official implementation of Chop uses a [Haskell](https://www.haskell.org/) front-end to the [Parrot VM](http://www.parrot.org/).
@@ -6,7 +6,6 @@ The official implementation of Chop uses a [Haskell](https://www.haskell.org/) f
 ### Features
 + EQMS (Existentially Quantified Module System) supporting inheritance/polymorphism -- see [this article](http://gbracha.blogspot.com/2009/06/ban-on-imports.html) for motivation
 + Haskell-inspired syntax
-+ Symbolic programming (like LISP)
 + First-class and anonymous functions
 + First-class modules (indeed, as primitive values)
 + Dependent types
