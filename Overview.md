@@ -3,6 +3,9 @@ _Chop is a statically-typed rapid prototyping language prioritizing minimal deve
 ### Official implementation
 The official implementation of Chop uses a [Haskell](https://www.haskell.org/) front-end to the [Parrot VM](http://www.parrot.org/).
 
+### Goals
+A major motive behind Chop is to produce powerful, state-of-the-art tools for the implementation of programming languages and lower the entry barrier for language development. We also hope to advance the field of mainstream and research language design, encouraging more rapid adoption of new technology in the software industry.
+
 ### Features
 + EQMS (Existentially Quantified Module System) supporting inheritance/polymorphism -- see [this article](http://gbracha.blogspot.com/2009/06/ban-on-imports.html) for motivation
 + Haskell-inspired syntax
@@ -13,3 +16,4 @@ The official implementation of Chop uses a [Haskell](https://www.haskell.org/) f
 + Pattern matching
 + Dynamic-by-default typing, with powerful type-safety capabilities for when you want them
 + Semi-variadic and variadic functions (yes, even with partial application)
+
