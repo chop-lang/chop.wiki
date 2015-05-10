@@ -1,4 +1,4 @@
-_Chop is a statically-typed rapid prototyping language prioritizing minimal development and maintenance time through the optimization of modularity and expressiveness, and rigorous, easily-enforceable safety mechanisms._
+_Chop is a statically-typed rapid prototyping language prioritising minimal development and maintenance time through the optimisation of modularity and expressiveness, and rigorous, easily-enforceable safety mechanisms._
 
 ### Official implementation
 The official implementation of Chop uses a [Haskell](https://www.haskell.org/) front-end to the [Parrot VM](http://www.parrot.org/).
